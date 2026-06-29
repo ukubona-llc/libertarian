@@ -1,1 +1,218 @@
-.
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ukubona · On Consolation</title>
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-dark.ico"/>
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-light.ico" media="(prefers-color-scheme:light)"/>
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-dark.png" as="image"/>
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-light.png" as="image"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #08080D; --surface: #0F0F18; --surface2: #16161F; --border: #1E1E2E;
+  --amber: #F59E0B; --amber-dim: #92610A; --amber-glow:#F59E0B22;
+  --text: #E8E8F0; --muted: #7070A0; --faint: #2A2A3A;
+  --anthro: #5c3d8a; --violet: #A78BFA; --violet-glow: #A78BFA14;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', 'Fira Mono', monospace;
+  --radius: 4px;
+}
+
+[data-theme="light"] {
+  --bg: #F2F0EA; --surface: #FFFFFF; --surface2: #EDEAE2; --border: rgba(0,0,0,0.09);
+  --amber: #92610A; --amber-dim: #7A5208; --amber-glow:#92610A18;
+  --text: #18160F; --muted: #6B6555; --faint: #D9D4C8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg); color: var(--text); font-family: var(--sans);
+  font-size: 15px; line-height: 1.6; min-height: 100vh; overflow-x: hidden;
+  transition: background 0.35s, color 0.35s;
+}
+
+/* ── NAV ── */
+.site-nav {
+  position: sticky; top: 0; z-index: 300; background: var(--bg);
+  border-bottom: 1px solid var(--border); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); transition: background 0.35s;
+}
+.nav-inner {
+  max-width: 720px; margin: 0 auto; padding: 0 2rem; height: 52px;
+  display: flex; align-items: center; gap: 0.85rem;
+}
+.logo-wrap { width: 26px; height: 26px; flex-shrink: 0; position: relative; cursor: default; }
+.logo-wrap img {
+  width: 100%; height: 100%; object-fit: contain; position: absolute; top: 0; left: 0;
+  transition: opacity 0.4s; animation: spin 90s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .logo-wrap img { animation: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.logo-dark { opacity: 1; } .logo-light { opacity: 0; }
+[data-theme="light"] .logo-dark { opacity: 0; }
+[data-theme="light"] .logo-light { opacity: 1; }
+.nav-brand { font-family: var(--serif); font-size: 0.92rem; color: var(--text); flex: 1; letter-spacing: -0.01em; }
+.nav-sub { font-family: var(--mono); font-size: 0.55rem; color: var(--muted); letter-spacing: 0.07em; margin-left: 0.4rem; }
+.theme-btn {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 20px;
+  padding: 0.26rem 0.8rem; font-family: var(--mono); font-size: 0.58rem; color: var(--muted);
+  cursor: pointer; letter-spacing: 0.06em; transition: background 0.2s, color 0.2s; flex-shrink: 0;
+}
+.theme-btn:hover { color: var(--text); }
+
+/* ── HEADER ── */
+header { padding: 4rem 2rem 2rem; max-width: 720px; margin: 0 auto; }
+.eyebrow { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; }
+h1 { font-family: var(--serif); font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; font-weight: 400; color: var(--text); margin-bottom: 0.8rem; }
+h1 em { font-style: italic; color: var(--amber); }
+.subtitle { font-size: 0.875rem; color: var(--muted); font-weight: 300; max-width: 560px; line-height: 1.7; margin-bottom: 1.25rem; }
+
+.voice-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+  color: var(--violet); border: 1px solid var(--anthro); border-radius: 20px;
+  padding: 0.3rem 0.85rem; background: var(--violet-glow);
+}
+.voice-tag span { color: var(--muted); font-weight: 300; letter-spacing: 0.03em; text-transform: none; }
+
+/* ── VIDEO (compact) ── */
+.video-note { max-width: 720px; margin: 0 auto; padding: 0 2rem 0.5rem; border-bottom: 1px solid var(--border); padding-bottom: 2.5rem; }
+.video-wrap-sm { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+.video-wrap-sm iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.video-cap { margin-top: 0.85rem; font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.6; font-style: italic; }
+
+/* ── MAIN ── */
+main { max-width: 720px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+.section-label {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin: 3rem 0 1.4rem; font-family: var(--mono); font-size: 0.68rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+}
+.section-label:first-of-type { margin-top: 2.75rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.essay p {
+  font-size: 0.92rem; line-height: 1.85; color: var(--text); font-weight: 300;
+  margin-bottom: 1.1rem;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+.insight-callout {
+  margin: 1.5rem 0; padding: 1rem 1.25rem;
+  background: var(--violet-glow); border-left: 3px solid var(--anthro);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.88rem; line-height: 1.75; color: var(--text); font-weight: 300;
+}
+.insight-callout strong { color: var(--violet); font-weight: 500; }
+.insight-callout code {
+  font-family: var(--mono); font-size: 0.82rem; color: var(--violet);
+  background: var(--bg); padding: 0.1em 0.3em; border-radius: 2px;
+}
+
+/* ── FOOTER ── */
+footer {
+  margin-top: 4rem; border-top: 1px solid var(--border); padding: 1.5rem 2rem;
+  max-width: 720px; margin-left: auto; margin-right: auto; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+}
+footer .brand { font-family: var(--serif); font-size: 1rem; color: var(--amber); font-style: italic; }
+footer .ts { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.06em; line-height: 1.6; text-align: right; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <div class="logo-wrap" aria-hidden="true">
+      <img class="logo-dark" src="https://abikesa.github.io/logos/assets/ukubona-dark.png" alt=""/>
+      <img class="logo-light" src="https://abikesa.github.io/logos/assets/ukubona-light.png" alt=""/>
+    </div>
+    <div class="nav-brand">Ukubona <span class="nav-sub">· On Consolation · Anthropic Voice</span></div>
+    <button class="theme-btn" id="theme-btn" aria-label="Toggle color theme">light</button>
+  </div>
+</nav>
+
+<header>
+  <p class="eyebrow">Ukubona LLC · Reaction Note</p>
+  <h1>On <em>Consolation</em></h1>
+  <p class="subtitle">Bet-David, Wozniak, chaos theory, and the word picked off Nietzsche's 1886 self-criticism — what "consolation" was actually doing in that sentence, and what it's still doing here.</p>
+  <div class="voice-tag">Anthropic · Claude <span>— a reaction, not a transcript of what Google or OpenAI already said</span></div>
+</header>
+
+<div class="video-note">
+  <div class="video-wrap-sm">
+    <iframe src="https://www.youtube.com/embed/R3OcY37GOAA" title="The Madness of Steve Jobs Told by Steve Wozniak — Valuetainment" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="video-cap">The Madness of Steve Jobs Told by Steve Wozniak — Valuetainment. What follows reacts to the frame the interview is put in, not to Wozniak's own account of events.</p>
+</div>
+
+<main>
+
+  <div class="section-label">I · The compression</div>
+  <div class="essay">
+    <p>Storytelling compresses chaos into something a person can sleep on — literally, in the case of a three-year-old and a warm glass of milk. That's not a vice. It's most of what culture is for.</p>
+    <p>The dragon-slayer monologue runs on the same compression. The difference isn't that one is a story and the other isn't. It's that the bedtime story knows its own size — one child, one night — while the hustle-gospel version claims to be a transferable procedure: extract Jobs' moves, extract Buffett's discipline, sell the extract as a forecast. That's the actual thing worth naming. Not "storytelling is bad." Forecasting dressed as storytelling — or storytelling that's forgotten it's a compression and started claiming to be the trajectory itself.</p>
+  </div>
+
+  <div class="section-label">II · The chaos</div>
+  <div class="essay">
+    <p>Chaos theory's contribution here is narrow and exact: sensitive dependence on initial conditions, plus a process that doesn't repeat. There is one 1985 Apple board, one NeXT, one 1997 return that worked because the specific technology, debts, and people were still sitting there to be re-entered. Jobs didn't reproduce Apple by following a method. He got back the one thing no method manufactures — the original initial condition, aged twelve years.</p>
+    <p>Buffett is the same proof from finance. Decades of public, audited trades, and no one has matched the trajectory — not because the method is hidden, but because the method was never the load-bearing part. The load-bearing part was a specific seat, a specific cost of capital, compounding over a specific run of decades that won't recur on demand for anyone starting now.</p>
+    <p>In the language already on this site: Wozniak is the swappable node — brilliant, replaceable, closer to what a model does at each step. Jobs is the part that doesn't swap: not a step in the loop, but whoever is deciding which loop gets walked next. The content sells the node's tutorial and calls it the supervisor's secret.</p>
+  </div>
+
+  <div class="section-label">III · Two consolations</div>
+  <div class="essay">
+    <p>This is where the word earns its place. Nietzsche's 1886 preface draws a line between two things that get called by the same name.</p>
+    <p><strong>Metaphysical consolation</strong> is the dragon-slayer move itself: train for what's frightening, then get handed a story — a Helen of Troy, a beyond, a ten-step framework — that makes the frightening thing survivable by implying it was reproducible all along. Nietzsche, rereading his own younger self at exactly this passage, names it the leftover Romanticism inside a book that thought it had already escaped Romanticism.</p>
+    <p><strong>Consolation in this life</strong> is the other offer: no formula, no promise that the chaos resolves into a procedure — just the instruction to learn to laugh anyway. It doesn't make Jobs' trajectory reproducible. It makes the fact that it isn't reproducible bearable, without lying about it.</p>
+    <p>The hustle-gospel genre is almost entirely the first kind, performing the second. It talks tough — no excuses, do the work — while quietly delivering the oldest consolation there is: follow these steps and the chaos becomes yours too. That isn't the pessimism of the strong Nietzsche is describing. It's optimism wearing a leather jacket.</p>
+  </div>
+
+  <div class="section-label">IV · The reflexive turn</div>
+  <div class="essay">
+    <p>Worth saying plainly, since the job here isn't to cheer a critique on from the sidelines: this site's own apparatus is exposed to the identical charge. θᵗ → J → f(σ²,λ,ε) → γ|ε_FGT|² → L(θᵗ⁺¹) is also a compression of an unrepeatable trajectory into something that looks transferable. Amber serif type and a Luganda gloss don't exempt an equation from the same test a listicle has to pass.</p>
+    <div class="insight-callout">
+      The one place the architecture earns a <strong>structural</strong> difference rather than a stylistic one is Federated Ground Truth. <code>ε_FGT = y_predicted(t) − y_observed(t+1)</code> is built to refuse the exact thing the hustle formula depends on: it won't let the story stand in for tomorrow's actual result. The moment tomorrow disagrees, the model is wrong — no narrative patch, no "you didn't execute the framework correctly." That's a genuine anti-consolation property, and it's worth keeping.
+    </div>
+    <p>But it only holds while someone is actually checking the prediction against the outcome. The instant the loop diagram itself becomes the comforting object — pointed to instead of tested against — it's the same move, just with better typography.</p>
+  </div>
+
+  <div class="section-label">V · What the bedtime story gets right</div>
+  <div class="essay">
+    <p>None of this argues against telling the nephew a story with warm milk. A bedtime story is honest about its own scale: it consoles one child for one night, and everyone in the room knows that's all it's doing.</p>
+    <p>The failure mode was never narrative. It's narrative that stops disclosing its own size — a ninety-minute interview, or a five-stage diagram, claiming to be the trajectory rather than a small, late, partial compression of it.</p>
+  </div>
+
+</main>
+
+<footer>
+  <span class="brand">Ukubona LLC</span>
+  <span class="ts">On Consolation · Anthropic Voice · June 29, 2026<br>θᵗ → γ|ε_FGT|² → L(θᵗ⁺¹) · reality is the only consolation that checks out</span>
+</footer>
+
+<script>
+(function(){
+  var html = document.documentElement;
+  var btn = document.getElementById('theme-btn');
+  var curr = 'dark';
+  function apply(t){
+    curr = t;
+    html.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? 'light' : 'dark';
+  }
+  btn.addEventListener('click', function(){ apply(curr === 'dark' ? 'light' : 'dark'); });
+  apply('dark');
+})();
+</script>
+
+</body>
+</html>
